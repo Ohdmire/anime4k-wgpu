@@ -5,12 +5,12 @@ edition = "2024"
 build = "build.rs"
 
 [dependencies]
-wgpu = "25"
+wgpu = "31.0.1"
 
 [dev-dependencies]
 clap = { version = "4", features = ["derive"] }
-wgpu = { version = "25", features = ["glsl"] }
-vk-video = { git = "https://github.com/software-mansion/smelter" } # To use wgpu 25
+wgpu = { version = "31.0.1", features = ["glsl"] }
+# vk-video = { git = "https://github.com/software-mansion/smelter" } # Pinned to wgpu 25
 bytemuck = { version = "1", features = ["derive"] }
 bytes = "1"
 winit = "0.30"

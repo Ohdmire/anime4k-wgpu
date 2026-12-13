@@ -71,6 +71,7 @@ impl BoundPipeline {
                         },
                         usage: wgpu::TextureUsages::STORAGE_BINDING | wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::COPY_SRC,
                         view_formats: &[],
+                        texture_binding_view_dimension: None,
                     })
                 };
                 let texture_view = texture.create_view(&wgpu::TextureViewDescriptor::default());
@@ -96,7 +97,7 @@ impl BoundPipeline {
                         SamplerFilterMode::Nearest => wgpu::FilterMode::Nearest,
                         SamplerFilterMode::Linear => wgpu::FilterMode::Linear,
                     },
-                    mipmap_filter: wgpu::FilterMode::Nearest,
+                    mipmap_filter: wgpu::MipmapFilterMode::Nearest,
                     lod_min_clamp: 0.0,
                     lod_max_clamp: 0.0,
                     compare: None,
@@ -173,8 +174,8 @@ impl BoundPipeline {
 
             let pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
                 label: Some(shader_pass.name),
-                bind_group_layouts: &[&bind_group_layout],
-                push_constant_ranges: &[],
+                bind_group_layouts: &[Some(&bind_group_layout)],
+                immediate_size: 0,
             });
 
             // Create compute pipeline with explicit layout
